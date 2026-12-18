@@ -122,13 +122,15 @@ export const About = () => {
         <div className="space-y-4 text-gray-300">
         <div>
         <h4 className="font-semibold">Student Developer Intern at Stack Technologies, Calgary (May-Aug 2026)</h4>
-        <p>
-        Developed document ingestion and workflow automation solutions using Power Automate, Azure Form Recognizer,
-        Catalyst, and GPT-based clients. Improved document classification, pagination, metadata extraction, and routing
-        across diverse record types. Designed SharePoint-based and API-driven ingestion workflows to automate manual
-        document processing and support client document uploads, and helped integrate and validate new U.S. document
-        types within the platform.
-        </p>
+        <ul className="list-disc pl-5 space-y-1 mt-1">
+        <li>Trained ML models to classify and paginate incoming documents by type, and ran Doc Doctor sessions to approve or reject training-set documents.</li>
+        <li>Extracted metadata from trained document types such as Certificates of Amalgamation and Transfers of Operatorship using Azure Form Recognizer and Catalyst to populate client-facing UI.</li>
+        <li>Incorporated U.S. document types into the platform to support the company&apos;s U.S. integration.</li>
+        <li>Evaluated Stack&apos;s AI model by prompting it and assessing its output.</li>
+        <li>Built a Power Automate flow for client uploads: marking a SharePoint document as Final sends its folder name and file contents to the Stack API for the matching well file.</li>
+        <li>Developed a React/Node proof of concept to replace that flow, connecting SharePoint and Stack in both directions with Microsoft Graph, an Azure app registration and an SPFx ListView Command Set, and presented it in in-person client demos.</li>
+        <li>Wrote Python scripts and macros to automate repetitive manual tasks such as data extraction.</li>
+        </ul>
         </div>
 
         <div>

@@ -44,7 +44,7 @@ export const knowledgeChunks = [
   {
     "id": "work_stack_technologies",
     "category": "experience",
-    "content": "Student Developer Intern at Stack Technologies in Calgary, Alberta (May 2026 - August 2026, on-site). Developed document ingestion and workflow automation solutions using Power Automate, Azure Form Recognizer, Catalyst, and GPT-based clients. Improved document classification, pagination, metadata extraction, and routing across diverse record types. Designed SharePoint-based and API-driven ingestion workflows to automate manual document processing and support client document uploads. Assisted with integrating and validating new U.S. document types within the platform. Skills include C# and machine learning.",
+    "content": "Student Developer Intern at Stack Technologies in Calgary, Alberta (May 2026 - August 2026, on-site). Trained machine learning models so new documents could be recognized as a trained document type and paginated, and ran Doc Doctor sessions reviewing training sets to approve or reject documents as a given type. Extracted metadata from trained types such as Certificates of Amalgamation and Transfers of Operatorship using Azure Form Recognizer and Catalyst, so the relevant information could fill UI segments for clients. Incorporated U.S. document types into the system to support Stack's U.S. integration. Evaluated Stack's AI model by prompting it and assessing its output. Built a Power Automate automation that makes client uploads easier: when a client changes a SharePoint document's field to Final, the flow extracts the folder name and file contents and sends an HTTP API request to Stack for that specific well file. Developed a React/Node proof of concept to replace the Power Automate flow, a SharePoint/Stack integration that connects to Stack from SharePoint and to SharePoint from Stack using Microsoft Graph, an Azure app registration and an SPFx ListView Command Set (a SharePoint toolbar widget), and presented it in in-person client demos. Wrote Python scripts and macros to automate repetitive manual tasks like data extraction. Skills include C#, machine learning, Power Automate, SharePoint, Microsoft Graph, Azure, React, Node.js and Python.",
     "metadata": { "section": "experience", "type": "work" }
   },
   {
@@ -74,7 +74,7 @@ export const knowledgeChunks = [
   {
     "id": "project_cage_dynasty",
     "category": "projects",
-    "content": "Cage Dynasty. An MMA simulation game Kieran has been building as a personal project. Public builds are released on GitHub at https://github.com/kpaauwe/Cage-Dynasty-Releases.",
+    "content": "Cage Dynasty. A co-developed desktop MMA promotion sim built with Electron, React and TypeScript (with Vite). It has a deterministic fight-simulation engine, real-time 3D fight playback in Three.js with procedural IK animation, and a Playwright-driven visual regression suite. Tech: Electron, React, TypeScript, Vite, Three.js, Playwright. Public builds are released on GitHub at https://github.com/kpaauwe/Cage-Dynasty-Releases.",
     "metadata": { "section": "projects", "type": "project" }
   },
   {
