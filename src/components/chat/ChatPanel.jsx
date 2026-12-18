@@ -2,6 +2,10 @@ import { useState, useRef, useEffect } from 'react';
 import { MessageBubble } from './MessageBubble';
 import { ChatInput } from './ChatInput';
 
+// Keep in sync with api/_lib/guards.js
+const MAX_HISTORY_ITEMS = 6;
+const MAX_HISTORY_CONTENT_LENGTH = 3000;
+
 export const ChatPanel = ({ onClose }) => {
   const [messages, setMessages] = useState([
     {
@@ -31,11 +35,15 @@ export const ChatPanel = ({ onClose }) => {
     setError(null);
 
     try {
-      // Prepare conversation history (exclude system messages, limit to last 6 messages)
-      const conversationHistory = messages.slice(-6).map(msg => ({
-        role: msg.role,
-        content: msg.content
-      }));
+      // Prepare conversation history: only user/assistant turns, skip local
+      // error notices, last 6 entries, each capped to what the API accepts.
+      const conversationHistory = messages
+        .filter(msg => (msg.role === 'user' || msg.role === 'assistant') && !msg.isError)
+        .slice(-MAX_HISTORY_ITEMS)
+        .map(msg => ({
+          role: msg.role,
+          content: String(msg.content).slice(0, MAX_HISTORY_CONTENT_LENGTH)
+        }));
 
       // Call chat API
       const response = await fetch('/api/chat', {
@@ -48,6 +56,16 @@ export const ChatPanel = ({ onClose }) => {
           conversationHistory
         }),
       });
+
+      if (response.status === 429) {
+        const retryAfter = Number(response.headers.get('Retry-After')) || 60;
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: `You're sending messages a little fast. Please wait about ${retryAfter} seconds and try again.`,
+          isError: true
+        }]);
+        return;
+      }
 
       if (!response.ok) {
         throw new Error('Failed to get response');
@@ -65,7 +83,8 @@ export const ChatPanel = ({ onClose }) => {
       setError('Sorry, something went wrong. Please try again.');
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: "Sorry, I'm having trouble connecting right now. Please try again in a moment!"
+        content: "Sorry, I'm having trouble connecting right now. Please try again in a moment!",
+        isError: true
       }]);
     } finally {
       setLoading(false);

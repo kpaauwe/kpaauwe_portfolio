@@ -30,4 +30,11 @@ export default [
       ],
     },
   },
+  {
+    // Serverless functions and build scripts run in Node.
+    files: ['api/**/*.js', 'scripts/**/*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ]
