@@ -14,7 +14,7 @@ export const knowledgeChunks = [
   {
     "id": "about_summary",
     "category": "about",
-    "content": "Highly motivated and detail-oriented fourth-year Computer Science student (B.Sc). Eager to apply my programming skills and passion for creating user-friendly and visually appealing web experiences with usability in mind. Dedicated to contributing to a dynamic team and gaining practical experience in the field.",
+    "content": "Highly motivated and detail-oriented Computer Science student (B.Sc) in my fifth year at Vancouver Island University, completing a minor in Mathematics. Most recently a Student Developer intern at Stack Technologies in Calgary. Eager to apply my programming skills and passion for creating user-friendly and visually appealing web experiences with usability in mind. Dedicated to contributing to a dynamic team and gaining practical experience in the field.",
     "metadata": { "section": "about", "type": "summary" }
   },
   {
@@ -26,20 +26,26 @@ export const knowledgeChunks = [
   {
     "id": "skills_backend",
     "category": "skills",
-    "content": "Backend technologies include Node.js, Express, MongoDB, Oracle SQL, C/C++, Lisp, and Python.",
+    "content": "Backend technologies include Node.js, Express, MongoDB, Oracle SQL, C/C++, C#, Lisp, and Python.",
     "metadata": { "section": "about", "type": "backend" }
   },
   {
     "id": "skills_tools",
     "category": "skills",
-    "content": "Tools and platforms include GitHub, GitLab, Visual Studio Code, Jira, Portkey, EmailJS, and Stripe.",
+    "content": "Tools and platforms include GitHub, GitLab, Visual Studio Code, Jira, Power Automate, Azure Form Recognizer, SharePoint, Portkey, EmailJS, and Stripe.",
     "metadata": { "section": "about", "type": "tools" }
   },
   {
     "id": "education",
     "category": "education",
-    "content": "B.Sc in Computer Science at Vancouver Island University (2022-2026). Honour Roll Student with a GPA of 3.8. Relevant coursework includes Data Structures, Web Programming, Database Systems, HCI and UI/UX, and Networks.",
+    "content": "B.Sc in Computer Science with a minor in Mathematics at Vancouver Island University (2022-present, currently in fifth year). Honour Roll Student with a GPA of 3.8. Relevant coursework includes Data Structures, Web Programming, Database Systems, HCI and UI/UX, and Networks.",
     "metadata": { "section": "about", "type": "education" }
+  },
+  {
+    "id": "work_stack_technologies",
+    "category": "experience",
+    "content": "Student Developer Intern at Stack Technologies in Calgary, Alberta (May 2026 - August 2026, on-site). Developed document ingestion and workflow automation solutions using Power Automate, Azure Form Recognizer, Catalyst, and GPT-based clients. Improved document classification, pagination, metadata extraction, and routing across diverse record types. Designed SharePoint-based and API-driven ingestion workflows to automate manual document processing and support client document uploads. Assisted with integrating and validating new U.S. document types within the platform. Skills include C# and machine learning.",
+    "metadata": { "section": "experience", "type": "work" }
   },
   {
     "id": "work_wrwtc_2025",
@@ -64,6 +70,12 @@ export const knowledgeChunks = [
     "category": "experience",
     "content": "Line Coach at Earl's Kitchen and Bar (2020-2024). Managed high-pressure environments, ensured quality service, and trained and mentored new employees.",
     "metadata": { "section": "experience", "type": "work" }
+  },
+  {
+    "id": "project_cage_dynasty",
+    "category": "projects",
+    "content": "Cage Dynasty. An MMA simulation game Kieran has been building as a personal project. Public builds are released on GitHub at https://github.com/kpaauwe/Cage-Dynasty-Releases.",
+    "metadata": { "section": "projects", "type": "project" }
   },
   {
     "id": "project_wrwtc_wix",
@@ -98,7 +110,7 @@ export const knowledgeChunks = [
   {
     "id": "project_portfolio",
     "category": "projects",
-    "content": "My Portfolio. A React-based site featuring custom animations, a loading screen, and smooth reveal-on-scroll transitions.",
+    "content": "My Portfolio. A React-based site featuring an AI chat assistant that answers questions about Kieran using retrieval-augmented generation over a custom knowledge base with OpenAI embeddings, plus custom animations, a loading screen, and smooth reveal-on-scroll transitions.",
     "metadata": { "section": "projects", "type": "project" }
   },
   {
