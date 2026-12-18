@@ -5,8 +5,8 @@ const projects = [
   {
     title: "Cage Dynasty",
     description:
-      "An MMA simulation game I've been building as a personal project. Public builds are released on GitHub.",
-    tech: ["Game Development", "Simulation"],
+      "A co-developed desktop MMA promotion sim built with Electron, React and TypeScript. It has a deterministic fight-simulation engine, real-time 3D fight playback in Three.js with procedural IK animation, and a Playwright-driven visual regression suite.",
+    tech: ["Electron", "React", "TypeScript", "Vite", "Three.js", "Playwright"],
     link: { href: "https://github.com/kpaauwe/Cage-Dynasty-Releases", label: "View Releases" },
   },
   {
