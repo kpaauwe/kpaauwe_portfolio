@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import logo from "../assets/kpFavicon.png"
+import logo from "../assets/kpLogo.webp"
 
 export const Navbar = ({menuOpen, setMenuOpen}) => {
     useEffect(() => {

@@ -1,5 +1,5 @@
 import { RevealOnScroll } from '../RevealOnScroll'
-import profilepic from '../../assets/profilepic.png'
+import profilepic from '../../assets/profilepic.webp'
 
 export const Home = () => {
     return (
