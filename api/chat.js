@@ -1,26 +1,48 @@
 import OpenAI from "openai";
 import { embeddingsData } from "./_lib/embeddingsData.js";
 import { findRelevantChunks } from "./_lib/vectorSearch.js";
+import {
+    checkRateLimit,
+    getClientIp,
+    getRequestOrigin,
+    isAllowedOrigin,
+    validateChatInput,
+} from "./_lib/guards.js";
 
 export default async function handler(req, res) {
-    // CORS
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    const origin = getRequestOrigin(req);
+    const originAllowed = isAllowedOrigin(origin);
+
+    // CORS: only reflect the origin back when it is on the allowlist.
+    res.setHeader('Vary', 'Origin');
+    if (originAllowed) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
 
     if (req.method === 'OPTIONS') {
-        return res.status(200).end();
+        return res.status(originAllowed ? 204 : 403).end();
     }
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
+    if (!originAllowed) {
+        return res.status(403).json({ error: 'Forbidden' });
+    }
+
+    const { allowed, retryAfterSeconds } = checkRateLimit(getClientIp(req));
+    if (!allowed) {
+        res.setHeader('Retry-After', String(retryAfterSeconds));
+        return res.status(429).json({ error: 'Too many requests. Please wait a moment and try again.' });
+    }
 
     try {
-        const { message, conversationHistory = [] } = req.body;
-
-        if (!message || typeof message !== 'string' || message.length > 500) {
-            return res.status(400).json({error: "Invalid Message"});
+        const input = validateChatInput(req.body);
+        if (!input.ok) {
+            return res.status(400).json({ error: input.error });
         }
+        const { message, history } = input;
 
         const openai = new OpenAI({
             apiKey: process.env.VITE_OPENAI_API_KEY || process.env.OPENAI_API_KEY
@@ -53,7 +75,7 @@ export default async function handler(req, res) {
         // Prep messages for GPT-4o-mini
         const messages = [
             {role: 'system', content: systemPrompt},
-            ...conversationHistory,
+            ...history,
             {role: 'user', content: message}
         ];
 
