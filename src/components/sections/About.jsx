@@ -17,6 +17,7 @@ export const About = () => {
         "MongoDB",
         "Oracle SQL",
         "C/C++",
+        "C#",
         "Lisp",
         "Python"
     ];
@@ -26,6 +27,9 @@ export const About = () => {
         "GitLab",
         "Visual Studio Code",
         "Jira",
+        "Power Automate",
+        "Azure Form Recognizer",
+        "SharePoint",
         "Portkey",
         "EmailJS",
         "Stripe"
@@ -41,7 +45,8 @@ export const About = () => {
         
         <div className="rounded-xl p-8 border-white/10 border hover:-translate-y-1 transition-all">
         <p className="text-gray-300 mb-6 text-justify">
-        Highly motivated and detail-oriented fourth-year Computer Science student (B.Sc).
+        Highly motivated and detail-oriented Computer Science student (B.Sc) in my fifth year at Vancouver Island University,
+        completing a minor in Mathematics. Most recently a Student Developer intern at Stack Technologies in Calgary.
         Eager to apply my programming skills and passion for creating user-friendly and visually appealing web experiences with usability in mind. 
         Dedicated to contributing to a dynamic team and gaining practical experience in the field.                        
         </p>
@@ -101,7 +106,7 @@ export const About = () => {
         <h3 className="text-xl font-bold mb-4">Education</h3>
         <ul className="list-disc list-inside text-gray-300 space-y-2">
         <li>
-        <strong>B.Sc in Computer Science</strong> - Vancouver Island University (2022-2026)
+        <strong>B.Sc in Computer Science, Minor in Mathematics</strong> - Vancouver Island University (2022-present)
         </li>
         <li>
         Honour Roll Student with a current GPA of 3.8
@@ -115,6 +120,17 @@ export const About = () => {
         <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
         <h3 className="text-xl font-bold mb-4">Work Experience</h3>
         <div className="space-y-4 text-gray-300">
+        <div>
+        <h4 className="font-semibold">Student Developer Intern at Stack Technologies, Calgary (May-Aug 2026)</h4>
+        <p>
+        Developed document ingestion and workflow automation solutions using Power Automate, Azure Form Recognizer,
+        Catalyst, and GPT-based clients. Improved document classification, pagination, metadata extraction, and routing
+        across diverse record types. Designed SharePoint-based and API-driven ingestion workflows to automate manual
+        document processing and support client document uploads, and helped integrate and validate new U.S. document
+        types within the platform.
+        </p>
+        </div>
+
         <div>
         <h4 className="font-semibold">Web Development for We Run The World Coaching (2025)</h4>
         <p>

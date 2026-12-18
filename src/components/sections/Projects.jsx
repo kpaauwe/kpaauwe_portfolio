@@ -3,6 +3,13 @@ import { RevealOnScroll } from '../RevealOnScroll'
 // To add, remove or reorder a project, edit this list. `link` is optional.
 const projects = [
   {
+    title: "Cage Dynasty",
+    description:
+      "An MMA simulation game I've been building as a personal project. Public builds are released on GitHub.",
+    tech: ["Game Development", "Simulation"],
+    link: { href: "https://github.com/kpaauwe/Cage-Dynasty-Releases", label: "View Releases" },
+  },
+  {
     title: "We Run The World Coaching (Wix)",
     description: (
       <>
