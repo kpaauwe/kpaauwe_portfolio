@@ -1,9 +1,10 @@
 
-import { useEffect } from "react";
-
 export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
   return (
     <div
+      id="mobile-menu"
+      aria-hidden={!menuOpen}
+      inert={!menuOpen}
       className={`fixed top-0 left-0 w-full bg-[rgba(10,10,10,0.8)] z-40 flex flex-col items-center justify-center
                      transition-all duration-300 ease-in-out
 
