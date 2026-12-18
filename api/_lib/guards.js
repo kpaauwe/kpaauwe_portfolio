@@ -14,7 +14,14 @@ const extraOrigins = (process.env.ALLOWED_ORIGINS || '')
     .map(o => o.trim().replace(/\/$/, ''))
     .filter(Boolean);
 
-const ALLOWED_ORIGINS = new Set([...DEFAULT_ALLOWED_ORIGINS, ...extraOrigins]);
+// A deployment always accepts its own URL, so Vercel preview deployments
+// (e.g. kpaauwe-portfolio-git-<branch>-kpaauwe.vercel.app) can use the chat.
+// These are set by Vercel and contain the host without a protocol.
+const selfOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+    .filter(Boolean)
+    .map(host => `https://${host}`);
+
+const ALLOWED_ORIGINS = new Set([...DEFAULT_ALLOWED_ORIGINS, ...extraOrigins, ...selfOrigins]);
 
 // Any port on localhost / 127.0.0.1, for `npm run dev` and `vercel dev`.
 // Not accepted on the production deployment.
